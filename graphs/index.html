@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard de estadísticas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body class="min-h-screen min-w-[1180px] border-t-2 border-[#171923] bg-[#f8f9fa] font-[Arial] text-[#1b2433]">
+    <main class="px-[35px] pb-[17px] pt-[1px]">
+      <header class="mb-[31px]">
+        <h1 class="text-[24px] font-bold leading-[30px]">Dashboard</h1>
+        <p class="text-[16px] leading-[24px] text-[#596579]">Bienvenido de nuevo, admin.</p>
+      </header>
+
+      <section aria-label="Estadísticas principales" class="grid grid-cols-4 gap-[22px]">
+        <article class="h-[135px] rounded-[9px] border border-[#eceef1] bg-white px-[24px] py-[23px] shadow-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="text-[14px] font-semibold text-[#737e91]">Usuarios Totales</h2>
+            <span class="rounded-full bg-[#dcfce7] px-[11px] py-[2px] text-[13px] font-bold leading-[17px] text-[#398858]">+12%</span>
+          </div>
+          <p class="mt-[8px] text-[32px] font-bold leading-[35px] tracking-[-1px]">8,249</p>
+          <p class="mt-[3px] text-[14px] text-[#596579]">Aumentó 1,093 esta semana</p>
+        </article>
+
+        <article class="h-[135px] rounded-[9px] border border-[#eceef1] bg-white px-[24px] py-[23px] shadow-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="text-[14px] font-semibold text-[#737e91]">Ingresos</h2>
+            <span class="rounded-full bg-[#dcfce7] px-[11px] py-[2px] text-[13px] font-bold leading-[17px] text-[#398858]">+8%</span>
+          </div>
+          <p class="mt-[8px] text-[32px] font-bold leading-[35px] tracking-[-1px]">$24,780</p>
+          <p class="mt-[3px] text-[14px] text-[#596579]">$2,567 más que el mes pasado</p>
+        </article>
+
+        <article class="h-[135px] rounded-[9px] border border-[#eceef1] bg-white px-[24px] py-[23px] shadow-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="text-[14px] font-semibold text-[#737e91]">Sesiones Activas</h2>
+            <span class="rounded-full bg-[#fee2e2] px-[11px] py-[2px] text-[13px] font-bold leading-[17px] text-[#be5656]">-3%</span>
+          </div>
+          <p class="mt-[8px] text-[32px] font-bold leading-[35px] tracking-[-1px]">1,342</p>
+          <p class="mt-[3px] text-[14px] text-[#596579]">42 menos que ayer</p>
+        </article>
+
+        <article class="h-[135px] rounded-[9px] border border-[#eceef1] bg-white px-[24px] py-[23px] shadow-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="text-[14px] font-semibold text-[#737e91]">Tasa de Conversión</h2>
+            <span class="rounded-full bg-[#dcfce7] px-[11px] py-[2px] text-[13px] font-bold leading-[17px] text-[#398858]">+5%</span>
+          </div>
+          <p class="mt-[8px] text-[32px] font-bold leading-[35px] tracking-[-1px]">24.8%</p>
+          <p class="mt-[3px] text-[14px] text-[#596579]">1.2% más que el promedio</p>
+        </article>
+      </section>
+
+      <section aria-label="Gráficas" class="mt-[31px] grid grid-cols-2 gap-[30px]">
+        <article class="h-[410px] rounded-[9px] border border-[#eceef1] bg-white px-[23px] pb-[24px] pt-[25px] shadow-sm">
+          <h2 class="mb-[17px] text-[18px] font-semibold leading-[25px]">Crecimiento de Usuarios</h2>
+          <div class="h-[318px] w-full"><canvas id="lineChart" aria-label="Crecimiento mensual de usuarios en 2023 y 2024" role="img"></canvas></div>
+        </article>
+        <article class="h-[410px] rounded-[9px] border border-[#eceef1] bg-white px-[23px] pb-[24px] pt-[25px] shadow-sm">
+          <h2 class="mb-[17px] text-[18px] font-semibold leading-[25px]">Ingresos Mensuales</h2>
+          <div class="h-[318px] w-full"><canvas id="barChart" aria-label="Ingresos mensuales durante 2024" role="img"></canvas></div>
+        </article>
+      </section>
+    </main>
+
+    <script>
+    // Datos para la gráfica de línea
+    const lineCtx = document.getElementById('lineChart').getContext('2d');
+    const lineChart = new Chart(lineCtx, {
+      type: 'line',
+      data: {
+        labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+        datasets: [{
+          label: 'Usuarios 2024',
+          data: [5000, 5500, 6000, 6200, 6800, 7200, 7500, 8000, 8249, 8500, 8800, 9100],
+          borderColor: 'rgb(59, 130, 246)',
+          backgroundColor: 'rgba(59, 130, 246, 0.1)',
+          tension: 0.3,
+          fill: true
+        }, {
+          label: 'Usuarios 2023',
+          data: [4000, 4200, 4500, 4800, 5100, 5400, 5600, 5900, 6200, 6500, 6800, 7000],
+          borderColor: 'rgb(107, 114, 128)',
+          backgroundColor: 'rgba(107, 114, 128, 0.1)',
+          tension: 0.3,
+          fill: true
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'top',
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true
+          }
+        }
+      }
+    });
+
+    // Datos para la gráfica de barras
+    const barCtx = document.getElementById('barChart').getContext('2d');
+    const barChart = new Chart(barCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+        datasets: [{
+          label: 'Ingresos 2024 ($)',
+          data: [15000, 16500, 18000, 19500, 21000, 22500, 23000, 24000, 24780, 26000, 27500, 29000],
+          backgroundColor: 'rgba(59, 130, 246, 0.8)'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'top',
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true
+          }
+        }
+      }
+    });
+  </script>
+  </body>
+</html>
